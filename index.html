@@ -10,123 +10,100 @@
       min-height: 100vh;
       display: grid;
       place-items: center;
-      background: #0b0d12;
-      color: #f3f5f8;
-      font-family: system-ui, -apple-system, sans-serif;
-      padding: 20px;
+      background: #090a0d;
+      color: #f3f4f6;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      padding: 24px 16px;
     }
     .card {
       width: 100%;
-      max-width: 380px;
-      background: #141822;
-      border: 1px solid rgba(255,255,255,.1);
-      border-radius: 18px;
-      overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0,0,0,.55);
+      max-width: 440px;
+      background: #141518;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 28px 24px 24px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72);
+      display: grid;
+      gap: 18px;
     }
-    .cover-wrap {
-      width: 100%;
-      aspect-ratio: 3 / 4;
-      background: #090b10;
+    
+    /* Container do cartucho flutuante */
+    .cart-stage {
       display: flex;
-      align-items: center;
+      flex-direction: column;
       justify-content: center;
+      align-items: center;
+      padding: 16px 0 10px;
+      position: relative;
     }
-    .cover-wrap img {
+    
+    .cart-wrapper {
+      width: 100%;
+      max-width: 320px;
+      aspect-ratio: 4 / 3;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      animation: floatCartridge 4s ease-in-out infinite;
+      position: relative;
+      perspective: 1000px;
+    }
+
+    .cart-wrapper img {
       width: 100%;
       height: 100%;
       object-fit: contain;
       display: block;
+      filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.65)) drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4));
     }
-    .content { padding: 18px; display: grid; gap: 12px; }
-    .title { font-size: 1.15rem; font-weight: 700; }
-    .meta { font-size: 0.85rem; color: #9aa4b2; }
-    .btn {
-      width: 100%;
-      padding: 13px 16px;
-      border: 0;
-      border-radius: 12px;
-      background: #e11d48;
-      color: #fff;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
+
+    /* Sombra de projeção abaixo do cartucho */
+    .shadow-floor {
+      width: 170px;
+      height: 14px;
+      background: radial-gradient(ellipse, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0) 70%);
+      border-radius: 50%;
+      margin-top: -6px;
+      animation: floatShadow 4s ease-in-out infinite;
     }
-    .emulator-overlay {
-      position: fixed;
-      inset: 0;
-      background: #000;
-      display: none;
-      flex-direction: column;
-      z-index: 999;
+
+    @keyframes floatCartridge {
+      0%, 100% { transform: translateY(0) rotate(-1deg); }
+      50% { transform: translateY(-8px) rotate(1deg); }
     }
-    .emulator-overlay.active { display: flex; }
-    .topbar {
+
+    @keyframes floatShadow {
+      0%, 100% { transform: scale(1); opacity: 0.8; }
+      50% { transform: scale(0.88); opacity: 0.5; }
+    }
+
+    .info {
+      display: grid;
+      gap: 8px;
+    }
+    .title {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: #e11d48;
+      letter-spacing: -0.01em;
+    }
+    .meta {
+      font-size: 0.9rem;
+      color: #9ca3af;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 14px;
-      background: #111;
-      border-bottom: 1px solid rgba(255,255,255,.1);
+      flex-wrap: wrap;
+      gap: 10px;
     }
-    .close-btn {
-      background: #27272a;
-      color: #fff;
-      border: 0;
-      padding: 8px 12px;
-      border-radius: 8px;
-      cursor: pointer;
+    .desc {
+      margin-top: 4px;
+      font-size: 0.96rem;
+      line-height: 1.5;
+      color: #d1d5db;
     }
-    #game { flex: 1; width: 100%; }
-  </style>
-</head>
-<body>
-  <main class="card">
-    <div class="cover-wrap">
-      <img id="cover" src="./MK3.jpg" alt="Ultimate Mortal Kombat 3" />
-    </div>
-    <div class="content">
-      <div class="title">Ultimate Mortal Kombat 3</div>
-      <div class="meta">Super Nintendo • EmulatorJS (snes9x)</div>
-      <button class="btn" id="playBtn" type="button">Jogar agora</button>
-    </div>
-  </main>
-
-  <section class="emulator-overlay" id="overlay">
-    <div class="topbar">
-      <span>Ultimate Mortal Kombat 3</span>
-      <button class="close-btn" id="closeBtn" type="button">Fechar</button>
-    </div>
-    <div id="game"></div>
-  </section>
-
-  <script>
-    const ROM_URL = "./Ultimate Mortal Kombat 3 (USA).sfc";
-    const overlay = document.getElementById("overlay");
-    const playBtn = document.getElementById("playBtn");
-    const closeBtn = document.getElementById("closeBtn");
-    let loaded = false;
-
-    playBtn.addEventListener("click", () => {
-      overlay.classList.add("active");
-      if (loaded) return;
-      loaded = true;
-
-      window.EJS_player = "#game";
-      window.EJS_core = "snes9x";
-      window.EJS_gameName = "Ultimate Mortal Kombat 3";
-      window.EJS_pathtodata = "https://cdn.emulatorjs.org/stable/data/";
-      window.EJS_gameUrl = ROM_URL;
-      window.EJS_startOnLoaded = true;
-
-      const script = document.createElement("script");
-      script.src = "https://cdn.emulatorjs.org/stable/data/loader.js";
-      document.body.appendChild(script);
-    });
-
-    closeBtn.addEventListener("click", () => {
-      overlay.classList.remove("active");
-    });
-  </script>
-</body>
-</html>
+    .genre-list {
+      list-style: disc;
+      padding-left: 20px;
+      color: #e5e7eb;
+      font-size: 0.94rem;
+    }
+    .genre-list strong
