@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-PT">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,109 +10,48 @@
       min-height: 100vh;
       display: grid;
       place-items: center;
-      background: #090a0d;
-      color: #f3f4f6;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      padding: 24px 16px;
+      background: #0b0d12;
+      color: #f3f5f8;
+      font-family: system-ui, -apple-system, sans-serif;
+      padding: 20px;
     }
     .card {
       width: 100%;
-      max-width: 440px;
-      background: #141518;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 20px;
-      padding: 28px 24px 24px;
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72);
-      display: grid;
-      gap: 18px;
-    }
-    .cart-stage {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 8px 0 4px;
-    }
-    .snes-cart {
-      position: relative;
-      width: 100%;
-      max-width: 340px;
-      aspect-ratio: 340 / 230;
-      filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.65));
-    }
-    .snes-cart svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-    .cart-label-wrap {
-      position: absolute;
-      left: 31.8%;
-      top: 12.6%;
-      width: 36.4%;
-      height: 44.3%;
-      border-radius: 6px;
+      max-width: 380px;
+      background: #141822;
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 18px;
       overflow: hidden;
-      background: #0d0f14;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 20px 50px rgba(0,0,0,.55);
     }
-    .cart-label-wrap img {
+    .cover-wrap {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background: #090b10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cover-wrap img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      object-position: center;
+      object-fit: contain;
       display: block;
     }
-    .info {
-      display: grid;
-      gap: 8px;
-    }
-    .title {
-      font-size: 1.55rem;
-      font-weight: 800;
-      color: #d94336;
-      letter-spacing: -0.01em;
-    }
-    .meta {
-      font-size: 0.9rem;
-      color: #9ca3af;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .desc {
-      margin-top: 4px;
-      font-size: 0.96rem;
-      line-height: 1.5;
-      color: #d1d5db;
-    }
-    .genre-list {
-      list-style: disc;
-      padding-left: 20px;
-      color: #e5e7eb;
-      font-size: 0.94rem;
-    }
-    .genre-list strong {
-      color: #ffffff;
-    }
+    .content { padding: 18px; display: grid; gap: 12px; }
+    .title { font-size: 1.15rem; font-weight: 700; }
+    .meta { font-size: 0.85rem; color: #9aa4b2; }
     .btn {
-      margin-top: 6px;
       width: 100%;
-      padding: 15px 18px;
+      padding: 13px 16px;
       border: 0;
-      border-radius: 10px;
-      background: #c93b2b;
-      color: #ffffff;
+      border-radius: 12px;
+      background: #e11d48;
+      color: #fff;
       font-size: 1rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      font-weight: 700;
       cursor: pointer;
-      transition: background 0.15s ease, transform 0.1s ease;
     }
-    .btn:hover { background: #dc4534; }
-    .btn:active { transform: scale(0.99); }
-
     .emulator-overlay {
       position: fixed;
       inset: 0;
@@ -127,105 +66,30 @@
       justify-content: space-between;
       align-items: center;
       padding: 10px 14px;
-      background: #111318;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      font-weight: 600;
+      background: #111;
+      border-bottom: 1px solid rgba(255,255,255,.1);
     }
     .close-btn {
       background: #27272a;
       color: #fff;
       border: 0;
-      padding: 8px 14px;
+      padding: 8px 12px;
       border-radius: 8px;
       cursor: pointer;
-      font-weight: 600;
     }
     #game { flex: 1; width: 100%; }
   </style>
 </head>
 <body>
   <main class="card">
-    <div class="cart-stage">
-      <div class="snes-cart" aria-label="Cartucho Super Nintendo Ultimate Mortal Kombat 3">
-        <svg viewBox="0 0 340 230" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="shellMain" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#9ca3af" />
-              <stop offset="55%" stop-color="#7c828d" />
-              <stop offset="100%" stop-color="#5d626c" />
-            </linearGradient>
-            <linearGradient id="wingGrad" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#6b707a" />
-              <stop offset="50%" stop-color="#8d939e" />
-              <stop offset="100%" stop-color="#676c75" />
-            </linearGradient>
-            <linearGradient id="recessGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#6d727c" />
-              <stop offset="100%" stop-color="#878d98" />
-            </linearGradient>
-          </defs>
-
-          <!-- Abas laterais -->
-          <rect x="8" y="42" width="38" height="148" rx="4" fill="url(#wingGrad)" stroke="#43474f" stroke-width="2" />
-          <rect x="294" y="42" width="38" height="148" rx="4" fill="url(#wingGrad)" stroke="#43474f" stroke-width="2" />
-
-          <!-- Ranhuras laterais -->
-          <g fill="#4b5059" opacity="0.7">
-            <rect x="12" y="64" width="30" height="6" rx="2" />
-            <rect x="12" y="84" width="30" height="6" rx="2" />
-            <rect x="12" y="104" width="30" height="6" rx="2" />
-            <rect x="12" y="124" width="30" height="6" rx="2" />
-            <rect x="12" y="144" width="30" height="6" rx="2" />
-            <rect x="12" y="164" width="30" height="6" rx="2" />
-            <rect x="298" y="64" width="30" height="6" rx="2" />
-            <rect x="298" y="84" width="30" height="6" rx="2" />
-            <rect x="298" y="104" width="30" height="6" rx="2" />
-            <rect x="298" y="124" width="30" height="6" rx="2" />
-            <rect x="298" y="144" width="30" height="6" rx="2" />
-            <rect x="298" y="164" width="30" height="6" rx="2" />
-          </g>
-
-          <!-- Corpo principal -->
-          <path d="M44 16 Q44 6 54 6 L286 6 Q296 6 296 16 L296 212 Q296 222 286 222 L54 222 Q44 222 44 212 Z"
-                fill="url(#shellMain)" stroke="#43474f" stroke-width="2.5" />
-
-          <!-- Moldura superior do rótulo -->
-          <rect x="98" y="21" width="144" height="118" rx="12" fill="#545963" stroke="#3f434b" stroke-width="2" />
-
-          <!-- Recorte inferior -->
-          <rect x="86" y="152" width="168" height="58" rx="8" fill="url(#recessGrad)" stroke="#4c515a" stroke-width="2" />
-          <path d="M138 152 L202 152 L202 184 L138 184 Z" fill="#7c828d" stroke="#575c66" stroke-width="1.5" />
-
-          <!-- Parafusos inferiores -->
-          <circle cx="67" cy="197" r="7" fill="#555a64" stroke="#383c44" stroke-width="1.5" />
-          <line x1="63" y1="197" x2="71" y2="197" stroke="#2c2f36" stroke-width="2" />
-          <circle cx="273" cy="197" r="7" fill="#555a64" stroke="#383c4f" stroke-width="1.5" />
-          <line x1="269" y1="197" x2="277" y2="197" stroke="#2c2f36" stroke-width="2" />
-        </svg>
-
-        <div class="cart-label-wrap">
-          <img src="./MK3.jpg" alt="Rótulo Ultimate Mortal Kombat 3" />
-        </div>
-      </div>
+    <div class="cover-wrap">
+      <img id="cover" src="./MK3.jpg" alt="Ultimate Mortal Kombat 3" />
     </div>
-
-    <div class="info">
-      <h1 class="title">Ultimate Mortal Kombat 3</h1>
-      <div class="meta">
-        <span>1-2 Jogadores</span>
-        <span>Super Nintendo</span>
-        <span>Arcade Kombat</span>
-      </div>
-      <p class="desc">
-        Combates rápidos com elenco expandido, ninjas clássicos, combos aéreos,
-        Fatalities e arenas icónicas no clássico de luta do Super Nintendo.
-      </p>
-      <ul class="genre-list">
-        <li><strong>Género:</strong> Luta</li>
-      </ul>
+    <div class="content">
+      <div class="title">Ultimate Mortal Kombat 3</div>
+      <div class="meta">Super Nintendo • EmulatorJS (snes9x)</div>
+      <button class="btn" id="playBtn" type="button">Jogar agora</button>
     </div>
-
-    <button class="btn" id="playBtn" type="button">Jogar agora</button>
   </main>
 
   <section class="emulator-overlay" id="overlay">
